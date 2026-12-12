@@ -12,6 +12,10 @@ jobs:
       ANDROID_SDK_ROOT: /home/runner/Android/Sdk
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -19,6 +23,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          sudo update-java-alternatives -s java-1.17.0-openjdk-amd64 || true
+          java -version
           python -m pip install --upgrade "pip<26.3"
           pip install --upgrade buildozer cython==0.29.36
       - name: Install Android SDK build-tools (aidl)
