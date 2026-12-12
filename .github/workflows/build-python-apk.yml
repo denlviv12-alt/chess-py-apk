@@ -29,11 +29,16 @@ jobs:
           pip install --upgrade buildozer cython==0.29.36
       - name: Install Android SDK build-tools (aidl)
         run: |
-          mkdir -p "$ANDROID_HOME/cmdline-tools"
+          mkdir -p "$ANDROID_HOME/cmdline-tools" "$ANDROID_HOME/tools/bin"
           curl -sSL https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip -o /tmp/cmdline-tools.zip
           unzip -q /tmp/cmdline-tools.zip -d "$ANDROID_HOME/cmdline-tools"
           mv "$ANDROID_HOME/cmdline-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          cat << 'WRAP' > "$ANDROID_HOME/tools/bin/sdkmanager"
+          #!/usr/bin/env bash
+          exec /home/runner/Android/Sdk/cmdline-tools/latest/bin/sdkmanager "$@"
+          WRAP
+          chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           mkdir -p /home/runner/.buildozer/android/platform
           ln -sfn "$ANDROID_HOME" /home/runner/.buildozer/android/platform/android-sdk
           echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
