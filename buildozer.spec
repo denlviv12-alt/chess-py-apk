@@ -1,0 +1,19 @@
+[app]
+title = Chess Review Python
+package.name = chessreviewpy
+package.domain = org.denlviv.chessreviewpy
+source.dir = src
+source.include_exts = py,png,jpg,kv,atlas
+version = 1.0
+requirements = python3,kivy,chess,requests,urllib3,chardet,idna
+orientation = portrait
+fullscreen = 0
+android.permissions = INTERNET
+android.api = 34
+android.minapi = 24
+android.accept_sdk_license = True
+p4a.branch = master
+
+[buildozer]
+log_level = 2
+warn_on_root = 1
