@@ -5,7 +5,7 @@ package.domain = org.denlviv.chessreviewpy
 source.dir = src
 source.include_exts = py,png,jpg,kv,atlas
 version = 1.0
-requirements = python3,kivy,chess,requests,urllib3,chardet,idna
+requirements = python3==3.11.10,kivy==2.3.0,chess,requests,urllib3,chardet,idna
 orientation = portrait
 fullscreen = 0
 android.permissions = INTERNET
